@@ -1,0 +1,96 @@
+name: AWS Deploy
+
+# Builds and publishes the calculator to one AWS environment (S3 + CloudFront).
+# Called by aws-deploy-staging.yml and aws-deploy-production.yml, which only decide when.
+#
+# This is separate from the Heroku app, which is still deployed by hand
+# (`git push heroku main`) and is not affected.
+#
+# The upload logic is in MyFriendBen/gh-actions (the same script the infra repo runs
+# by hand). The AWS side (roles, variables, the GitHub environment) and the build-time
+# settings below are set up from the infra repo: see its README, "GitHub Application
+# Deploy Integration".
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub environment to deploy to (aws-staging or aws-production).
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to AWS (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ inputs.environment }}
+    # One deploy per environment at a time; a newer one waits for the running one.
+    concurrency:
+      group: aws-deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    permissions:
+      id-token: write # to request the OIDC token the AWS role trusts
+      contents: read
+
+    # Build-time settings, compiled into the JavaScript (see .env.example). They come
+    # from the GitHub environment, so each environment gets its own build. The key is
+    # stored as a secret only to keep it out of logs; anything compiled in is public.
+    env:
+      VITE_MFB_DOMAIN: ${{ vars.VITE_MFB_DOMAIN }}
+      VITE_MFB_FRONTEND_DOMAIN: ${{ vars.VITE_MFB_FRONTEND_DOMAIN }}
+      VITE_MFB_API_KEY: ${{ secrets.VITE_MFB_API_KEY }}
+      # Optional: the app has defaults for both.
+      VITE_PARENT_ORIGIN: ${{ vars.VITE_PARENT_ORIGIN }}
+      VITE_DEFAULT_WHITE_LABEL: ${{ vars.VITE_DEFAULT_WHITE_LABEL }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # A missing setting still builds, into a calculator that cannot reach the API.
+      # Stop here instead of publishing that.
+      - name: Require the build-time settings
+        run: |
+          missing=()
+          for name in VITE_MFB_DOMAIN VITE_MFB_FRONTEND_DOMAIN VITE_MFB_API_KEY; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Not set on the ${{ inputs.environment }} environment: ${missing[*]}. See the infra README, 'Build-time settings and secrets'."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: |
+          # Vite treats a variable that is set but empty as set, which would override
+          # the app's defaults. Drop the optional settings that are empty.
+          [ -n "$VITE_PARENT_ORIGIN" ] || unset VITE_PARENT_ORIGIN
+          [ -n "$VITE_DEFAULT_WHITE_LABEL" ] || unset VITE_DEFAULT_WHITE_LABEL
+          npm run build
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Publish to S3 and CloudFront
+        uses: MyFriendBen/gh-actions/aws-static-site-deploy@main
+        with:
+          deploy-config: ${{ vars.AWS_DEPLOY_CONFIG }}
+          site: co-tax-calculator
+          build-dir: build
+          immutable-dir: assets

@@ -1,0 +1,23 @@
+name: AWS Deploy to Production
+
+# Migration stage 2 (dual deploy): deploys to AWS production when a GitHub Release is
+# published, alongside Heroku's own deploy of this repo, which is unchanged.
+#
+# It deploys the commit the release's tag points at.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/aws-deploy.yml
+    with:
+      environment: aws-production
+    permissions:
+      id-token: write
+      contents: read
+    secrets: inherit

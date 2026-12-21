@@ -2,7 +2,8 @@
   "welcome": {
     "title": "Colorado Tax Credit & Eligibility Estimator",
     "subtitle": "Find out how much you could receive in tax credits",
-    "description": "Families with children in Colorado now have access to more tax credits than ever before! In 2025, families may receive between $2k and $10k per child in credits when filing their taxes. In less than 60 seconds, you can find out how much you could benefit by answering these simple questions.",
+    "description": "Families and individuals in Colorado can get money back from tax credits. Families with children can receive thousands of dollars. No children? You may still qualify. Answer a few simple questions to find out what you could get, in less than 60 seconds.",
+    "refundReminder": "Didn't file in 2023, 2024 or 2025? Your refund may still be waiting.",
     "startButton": "Get Started",
     "howItWorksTitle": "Here's how it works:",
     "howItWorks": {
@@ -18,12 +19,16 @@
       "married": "With a Spouse"
     },
     "children0To5": {
-      "title": "How many children under age 6 did you have at the end of 2025?",
-      "description": "Count kids who are 5 years old or younger as of December 31, 2025."
+      "title": "How many children under age 6 did you have at the end of 2026?",
+      "description": "Count kids who are 5 years old or younger as of December 31, 2026."
     },
     "children6To16": {
-      "title": "How many children between the ages of 6 and 16 did you have at the end of 2025?",
-      "description": "Count kids who are 6 to 16 years old as of December 31, 2025."
+      "title": "How many children between the ages of 6 and 16 did you have at the end of 2026?",
+      "description": "Count kids who are 6 to 16 years old as of December 31, 2026."
+    },
+    "children17To18": {
+      "title": "How many children between the ages of 17 and 18 did you have at the end of 2026?",
+      "description": "Count kids who are 17 or 18 years old as of December 31, 2026."
     },
     "hasIncome": {
       "title": "Do you have an income?",
@@ -56,13 +61,13 @@
       }
     },
     "careWorker": {
-      "title": "Do you regularly care for kids under 6 years old other than your own?",
+      "title": "Do you regularly care for kids age 5 or younger other than your own, or work for a long-term care employer as a home health aide or personal care aide?",
       "description": "Care workers include family, friends and neighbors who regularly care for kids under 6 years old (about 14 hours per week) in addition to licensed childcare providers, home health aides, personal care aides, and nursing assistants.",
       "yes": "Yes",
       "no": "No"
     },
     "spouseCareWorker": {
-      "title": "Does your spouse regularly care for kids under 6 years old other than your own?",
+      "title": "Does your spouse regularly care for kids age 5 or younger other than their own, or work for a long-term care employer as a home health aide or personal care aide?",
       "description": "Care workers include family, friends and neighbors who regularly care for kids under 6 years old (about 14 hours per week) in addition to licensed childcare providers, home health aides, personal care aides, and nursing assistants.",
       "yes": "Yes",
       "no": "No"
@@ -73,6 +78,7 @@
       "filingStatus": "Filing status:",
       "childrenUnder6": "Children under 6:",
       "children6To16": "Children 6-16:",
+      "children17To18": "Children 17-18:",
       "incomeSources": "Income sources:",
       "estimatedYearlyIncome": "Estimated yearly income:",
       "careWorker": "Care worker:",
@@ -96,12 +102,12 @@
     "percentComplete": "{{percent}}% complete"
   },
   "results": {
-    "ctaTitle": "File 2025 taxes & receive ${{amount}} in tax credits",
+    "ctaTitle": "File 2026 taxes & receive ${{amount}} in tax credits",
     "summaryTitle": "You could receive up to",
     "summarySubtitle": "in tax credits based on what you told us",
     "nextStepsTitle": "Your next steps:",
     "nextSteps": {
-      "step1": "File your taxes by April 15, 2026",
+      "step1": "File your taxes by April 15, 2027",
       "step2": "Gather your documents (Social Security cards, W-2 forms, receipts)",
       "step3": "Look for free tax help if you qualify (VITA or Tax-Aide programs)"
     },
@@ -112,8 +118,9 @@
       "findBestFilingSubtitle": "Answer a few questions to find your filing option",
       "fileOnlineDIY": "File online - do it yourself",
       "fileInPerson": "File in-person",
+      "fileOnlineRemoteHelp": "FILE ONLINE WITH REMOTE HELP",
       "paidPreparers": "Paid preparers",
-      "fileOnlineSupport": "File online with support for $16-$61",
+      "fileOnlineSupport": "File Online with Support for $25",
       "meetMFB": "MEET MYFRIENDBEN",
       "savingsCollaborative": "VISIT SAVINGS COLLABORATIVE"
     },
@@ -239,14 +246,9 @@
         "yes": "Yes",
         "no": "No"
       },
-      "taxIdType": {
-        "title": "Do you have a social security number or are you filing with an Individual Taxpayer Identification Number (ITIN)?",
-        "ssn": "Social Security Number (SSN)",
-        "itin": "Individual Taxpayer Identification Number (ITIN)"
-      },
       "filingYear": {
-        "title": "Are you filing only for the 2025 tax year or are you filing for a different year or multiple years?",
-        "only2025": "2025 tax year only",
+        "title": "Are you filing only for the 2026 tax year or are you filing for a different year or multiple years?",
+        "only2026": "2026 tax year only",
         "multipleYears": "Different year or multiple years"
       },
       "languageAssistance": {
@@ -267,25 +269,25 @@
       "online_with_support": {
         "copy": "Good news! Online tax filing may be a great fit for you. File online for free with help from a trained volunteer with the VITA program, so you can file with peace of mind and get your refund faster.",
         "primaryButton": "FILE FOR FREE ONLINE WITH SUPPORT",
-        "inPersonLink": "Still want to see if there is capacity to help support you with free, in-person filing support? Click here"
+        "inPersonLink": "Prefer to file in person? See if free help is available near you."
       },
       "optimized_diy": {
         "copy": "Good news! Online tax filing may be a great fit for you. File online for free with this optimized, do-it-yourself service and get access to your refund faster — often within 45 minutes after you file. Explore that DIY service below as well as two more supportive options.",
         "buttons": {
           "diy": "OPTIMIZED & FREE DIY ONLINE FILING",
-          "support25": "FILE ONLINE WITH SUPPORT FOR $16-$61",
+          "support25": "FILE ONLINE WITH SUPPORT FOR $25",
           "paid": "OTHER PAID FILING OPTIONS WITH SUPPORT"
         },
-        "inPersonLink": "Still want to see if there is capacity to help support you with free, in-person filing support? Click here"
+        "inPersonLink": "Prefer to file in person? See if free help is available near you."
       },
       "online_and_other": {
         "copy": "Good news! Online tax filing may be a great fit for you. Explore these options to file online, make taxes easier, and get your refund faster.",
         "buttons": {
           "freeOnline": "FILE FOR FREE ONLINE",
-          "support25": "FILE ONLINE WITH SUPPORT FOR $16-$61",
+          "support25": "FILE ONLINE WITH SUPPORT FOR $25",
           "paid": "OTHER PAID FILING OPTIONS WITH SUPPORT"
         },
-        "inPersonLink": "Still want to see if there is capacity to help support you with free, in-person filing support? Click here"
+        "inPersonLink": "Prefer to file in person? See if free help is available near you."
       }
     }
   }

@@ -36,10 +36,12 @@ export function calculateTotalAnnualIncome(incomes: Income[]): number {
 export function calculateHouseholdSize(
   children0To5: string,
   children6To16: string,
+  children17To18: string,
   isMarried: boolean
 ): number {
   return (parseInt(children0To5) || 0) +
          (parseInt(children6To16) || 0) +
+         (parseInt(children17To18) || 0) +
          (isMarried ? 2 : 1);
 }
 

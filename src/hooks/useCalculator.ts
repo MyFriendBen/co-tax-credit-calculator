@@ -10,6 +10,7 @@ const INITIAL_FORM_DATA: CalculatorFormData = {
   isMarried: false,
   children0To5: '0',
   children6To16: '0',
+  children17To18: '0',
   hasIncome: true,
   incomes: [],
   headIsCareWorker: false,
@@ -51,6 +52,7 @@ export function useCalculator() {
       'married',
       'children-0-5',
       'children-6-16',
+      'children-17-18',
       'has-income',
     ];
 

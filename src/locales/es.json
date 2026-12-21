@@ -2,7 +2,8 @@
   "welcome": {
     "title": "Estimador de Crédito Fiscal y Elegibilidad de Colorado",
     "subtitle": "Descubra cuánto podría recibir en créditos fiscales",
-    "description": "¡Las familias con niños en Colorado ahora tienen acceso a más créditos fiscales que nunca! En 2025, las familias pueden recibir entre $2k y $10k por niño en créditos al presentar sus impuestos. En menos de 60 segundos, podrás descubrir cuánto podrías beneficiarte respondiendo estas sencillas preguntas.",
+    "description": "Las familias y personas en Colorado pueden recibir dinero de vuelta con créditos fiscales. Las familias con hijos pueden recibir miles de dólares. ¿No tiene hijos? Aún así podría calificar. Responda unas preguntas sencillas para saber cuánto podría recibir, en menos de 60 segundos.",
+    "refundReminder": "¿No presentó impuestos en 2023, 2024 o 2025? Es posible que su reembolso aún lo esté esperando.",
     "startButton": "Comenzar",
     "howItWorksTitle": "Así es como funciona:",
     "howItWorks": {
@@ -18,12 +19,16 @@
       "married": "Con un cónyuge"
     },
     "children0To5": {
-      "title": "¿Cuántos hijos menores de 6 años tenías al finalizar el 2025?",
-      "description": "Cuente los niños que tienen 5 años o menos al 31 de diciembre de 2025."
+      "title": "¿Cuántos hijos menores de 6 años tenías al finalizar el 2026?",
+      "description": "Cuente los niños que tienen 5 años o menos al 31 de diciembre de 2026."
     },
     "children6To16": {
-      "title": "¿Cuántos hijos entre 6 y 16 años tenías al finalizar el 2025?",
-      "description": "Cuente los niños que tienen entre 6 y 16 años al 31 de diciembre de 2025."
+      "title": "¿Cuántos hijos entre 6 y 16 años tenías al finalizar el 2026?",
+      "description": "Cuente los niños que tienen entre 6 y 16 años al 31 de diciembre de 2026."
+    },
+    "children17To18": {
+      "title": "¿Cuántos hijos de 17 o 18 años tenía al finalizar el 2026?",
+      "description": "Cuente los niños que tienen 17 o 18 años al 31 de diciembre de 2026."
     },
     "hasIncome": {
       "title": "¿Tienes ingresos?",
@@ -56,13 +61,13 @@
       }
     },
     "careWorker": {
-      "title": "¿Cuida regularmente a niños menores de 6 años que no son suyos?",
+      "title": "¿Cuida con regularidad a niños de 5 años o menos que no son suyos, o trabaja para un empleador de cuidado a largo plazo como asistente de salud en el hogar o asistente de cuidado personal?",
       "description": "Los trabajadores de cuidado incluyen familiares, amigos y vecinos que cuidan regularmente a niños menores de 6 años (aproximadamente 14 horas por semana), además de proveedores profesionales de cuidado infantil, asistentes de salud en el hogar, asistentes de cuidado personal y asistentes de enfermería.",
       "yes": "Sí",
       "no": "No"
     },
     "spouseCareWorker": {
-      "title": "¿Su cónyuge cuida regularmente a niños menores de 6 años que no son suyos?",
+      "title": "¿Su cónyuge cuida con regularidad a niños de 5 años o menos que no son suyos, o trabaja para un empleador de cuidado a largo plazo como asistente de salud en el hogar o asistente de cuidado personal?",
       "description": "Los trabajadores de cuidado incluyen familiares, amigos y vecinos que cuidan regularmente a niños menores de 6 años (aproximadamente 14 horas por semana), además de proveedores profesionales de cuidado infantil, asistentes de salud en el hogar, asistentes de cuidado personal y asistentes de enfermería.",
       "yes": "Sí",
       "no": "No"
@@ -73,6 +78,7 @@
       "filingStatus": "Estado de declaración:",
       "childrenUnder6": "Niños menores de 6 años:",
       "children6To16": "Niños de 6 a 16 años:",
+      "children17To18": "Niños de 17 a 18 años:",
       "incomeSources": "Fuentes de ingresos:",
       "estimatedYearlyIncome": "Ingreso anual estimado:",
       "careWorker": "Trabajador de cuidado:",
@@ -94,12 +100,12 @@
     "percentComplete": "{{percent}}% completado"
   },
   "results": {
-    "ctaTitle": "Presentar impuestos 2025 y reciba ${{amount}} en créditos fiscales",
+    "ctaTitle": "Presentar impuestos 2026 y reciba ${{amount}} en créditos fiscales",
     "summaryTitle": "Podrías recibir hasta",
     "summarySubtitle": "en créditos fiscales según lo que nos contó",
     "nextStepsTitle": "Sus próximos pasos:",
     "nextSteps": {
-      "step1": "Presente sus impuestos antes del 15 de abril de 2026",
+      "step1": "Presente sus impuestos antes del 15 de abril de 2027",
       "step2": "Reúna sus documentos (tarjetas de Seguro Social, formularios W-2, recibos)",
       "step3": "Busque ayuda gratuita para impuestos si califica (programas VITA o Tax-Aide)"
     },
@@ -110,8 +116,9 @@
       "findBestFilingSubtitle": "Responda algunas preguntas para encontrar su opción de presentación",
       "fileOnlineDIY": "Presentar en línea - hágalo usted mismo",
       "fileInPerson": "Presentar en persona",
+      "fileOnlineRemoteHelp": "PRESENTAR EN LÍNEA CON AYUDA REMOTA",
       "paidPreparers": "Preparadores pagados",
-      "fileOnlineSupport": "Declarar en línea con apoyo por $16-$61",
+      "fileOnlineSupport": "Declarar en línea con apoyo por $25",
       "meetMFB": "CONOCE A MYFRIENDBEN",
       "savingsCollaborative": "VISITAR SAVINGS COLLABORATIVE"
     },
@@ -222,14 +229,9 @@
         "yes": "Sí",
         "no": "No"
       },
-      "taxIdType": {
-        "title": "¿Tiene un número de Seguro Social o presenta sus impuestos con un Número de Identificación Personal del Contribuyente (ITIN)?",
-        "ssn": "Número de Seguro Social (SSN)",
-        "itin": "Número de Identificación Personal del Contribuyente (ITIN)"
-      },
       "filingYear": {
-        "title": "¿Está presentando solo para el año fiscal 2025 o está presentando para un año diferente o varios años?",
-        "only2025": "Solo año fiscal 2025",
+        "title": "¿Está presentando solo para el año fiscal 2026 o está presentando para un año diferente o varios años?",
+        "only2026": "Solo año fiscal 2026",
         "multipleYears": "Año diferente o varios años"
       },
       "languageAssistance": {
@@ -250,25 +252,25 @@
       "online_with_support": {
         "copy": "¡Buenas noticias! Presentar impuestos en línea puede ser una excelente opción para usted. Presente en línea gratis con la ayuda de un voluntario capacitado del programa VITA, para que pueda presentar con tranquilidad y recibir su reembolso más rápido.",
         "primaryButton": "PRESENTAR GRATIS EN LÍNEA CON APOYO",
-        "inPersonLink": "¿Aún desea ver si hay capacidad para ayudarlo con apoyo gratuito para presentar en persona? Haga clic aquí"
+        "inPersonLink": "¿Prefiere presentar en persona? Vea si hay ayuda gratuita cerca de usted."
       },
       "optimized_diy": {
         "copy": "¡Buenas noticias! Presentar impuestos en línea puede ser una excelente opción para usted. Presente en línea gratis con este servicio optimizado de hágalo usted mismo y obtenga acceso a su reembolso más rápido, a menudo dentro de los 45 minutos después de presentar. Explore ese servicio a continuación, así como dos opciones más con apoyo.",
         "buttons": {
           "diy": "PRESENTACIÓN EN LÍNEA GRATUITA Y OPTIMIZADA",
-          "support25": "PRESENTAR EN LÍNEA CON APOYO POR $16-$61",
+          "support25": "PRESENTAR EN LÍNEA CON APOYO POR $25",
           "paid": "OTRAS OPCIONES DE PAGO CON APOYO"
         },
-        "inPersonLink": "¿Aún desea ver si hay capacidad para ayudarlo con apoyo gratuito para presentar en persona? Haga clic aquí"
+        "inPersonLink": "¿Prefiere presentar en persona? Vea si hay ayuda gratuita cerca de usted."
       },
       "online_and_other": {
         "copy": "¡Buenas noticias! Presentar impuestos en línea puede ser una excelente opción para usted. Explore estas opciones para presentar en línea, facilitar sus impuestos y recibir su reembolso más rápido.",
         "buttons": {
           "freeOnline": "PRESENTAR GRATIS EN LÍNEA",
-          "support25": "PRESENTAR EN LÍNEA CON APOYO POR $16-$61",
+          "support25": "PRESENTAR EN LÍNEA CON APOYO POR $25",
           "paid": "OTRAS OPCIONES DE PAGO CON APOYO"
         },
-        "inPersonLink": "¿Aún desea ver si hay capacidad para ayudarlo con apoyo gratuito para presentar en persona? Haga clic aquí"
+        "inPersonLink": "¿Prefiere presentar en persona? Vea si hay ayuda gratuita cerca de usted."
       }
     },
     "submitButton": "VER MIS OPCIONES",

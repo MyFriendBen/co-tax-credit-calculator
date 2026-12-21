@@ -24,6 +24,7 @@ import {
   getFileInPersonLink,
   generateSavingsCollaborativeLink,
   getPaidFilingOptionsLink,
+  getRemoteHelpFilingLink,
 } from '@/lib/utils/whiteLabelData';
 
 const MAX_HOUSEHOLD_SIZE = 8;
@@ -51,6 +52,7 @@ export function Calculator() {
   const householdSize = calculateHouseholdSize(
     calculator.formData.children0To5,
     calculator.formData.children6To16,
+    calculator.formData.children17To18,
     calculator.formData.isMarried
   );
 
@@ -73,7 +75,8 @@ export function Calculator() {
     // Check household size validation on children questions
     if (
       (calculator.currentQuestion === 'children-0-5' ||
-        calculator.currentQuestion === 'children-6-16') &&
+        calculator.currentQuestion === 'children-6-16' ||
+        calculator.currentQuestion === 'children-17-18') &&
       householdSizeError
     ) {
       return;
@@ -106,6 +109,9 @@ export function Calculator() {
               <div className="space-y-6">
                 <p className="text-gray-700 text-xl text-[16px] mt-[0px] mr-[0px] mb-[16px] ml-[0px] m-[0px]">
                   {t('welcome.description')}
+                </p>
+                <p className="text-gray-700 text-xl text-[16px] mt-[0px] mr-[0px] mb-[16px] ml-[0px] m-[0px]">
+                  {t('welcome.refundReminder')}
                 </p>
 
                 <Button
@@ -197,6 +203,15 @@ export function Calculator() {
                       type="6-16"
                       value={calculator.formData.children6To16}
                       onChange={(value) => calculator.updateFormData({ children6To16: value })}
+                      error={householdSizeError}
+                    />
+                  )}
+
+                  {calculator.currentQuestion === 'children-17-18' && (
+                    <ChildrenQuestion
+                      type="17-18"
+                      value={calculator.formData.children17To18}
+                      onChange={(value) => calculator.updateFormData({ children17To18: value })}
                       error={householdSizeError}
                     />
                   )}
@@ -435,6 +450,16 @@ export function Calculator() {
                         className="text-white underline hover:text-white/80"
                       >
                         {t('results.buttons.fileInPerson')}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={getRemoteHelpFilingLink()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white underline hover:text-white/80"
+                      >
+                        {t('results.buttons.fileOnlineRemoteHelp')}
                       </a>
                     </li>
                   </ul>

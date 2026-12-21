@@ -4,6 +4,7 @@ export type QuestionKey =
   | 'married'
   | 'children-0-5'
   | 'children-6-16'
+  | 'children-17-18'
   | 'has-income'
   | 'income-details'
   | 'care-worker'
@@ -21,6 +22,7 @@ export interface CalculatorFormData {
   isMarried: boolean;
   children0To5: string;
   children6To16: string;
+  children17To18: string;
   hasIncome: boolean;
   incomes: Income[];
   headIsCareWorker: boolean;

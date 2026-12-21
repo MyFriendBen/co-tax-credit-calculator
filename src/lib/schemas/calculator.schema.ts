@@ -17,6 +17,10 @@ export const calculatorFormSchema = z.object({
     const num = parseInt(val);
     return !isNaN(num) && num >= 0;
   }, 'Must be a valid number'),
+  children17To18: z.string().refine((val) => {
+    const num = parseInt(val);
+    return !isNaN(num) && num >= 0;
+  }, 'Must be a valid number'),
   hasIncome: z.boolean(),
   incomes: z.array(incomeSchema),
   headIsCareWorker: z.boolean(),
@@ -25,6 +29,7 @@ export const calculatorFormSchema = z.object({
   // Validate household size
   const householdSize = (parseInt(data.children0To5) || 0) +
                         (parseInt(data.children6To16) || 0) +
+                        (parseInt(data.children17To18) || 0) +
                         (data.isMarried ? 2 : 1);
   return householdSize <= 8;
 }, {

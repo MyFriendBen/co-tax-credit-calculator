@@ -12,6 +12,7 @@ import {
 } from "@/lib/utils/filingEligibility";
 import {
   getFileInPersonLink,
+  getInPersonSiteLocatorLink,
   getOnlineWithSupportLink,
   getDiyFilingLink,
   getFreeTaxUsaLink,
@@ -37,6 +38,7 @@ export function FileInPersonQuiz({
 
   // Generate links using white label data
   const fileInPersonLink = getFileInPersonLink(whiteLabel);
+  const inPersonSiteLocatorLink = getInPersonSiteLocatorLink();
   const onlineWithSupportLink = getOnlineWithSupportLink();
   const diyFilingLink = getDiyFilingLink();
   const freeTaxUsaLink = getFreeTaxUsaLink();
@@ -231,38 +233,7 @@ export function FileInPersonQuiz({
     </div>
   );
 
-  // Question 4: Tax ID Type
-  const renderTaxIdType = () => (
-    <div className="space-y-6">
-      <div>
-        <h3 className="text-[#304e5d] font-oswald text-xl font-bold mb-2">
-          {t("filingQuiz.questions.taxIdType.title")}
-        </h3>
-      </div>
-      <div className="space-y-3">
-        <Button
-          onClick={() => {
-            setAnswers(prev => ({ ...prev, taxIdType: "ssn" }));
-            scheduleNext();
-          }}
-          className="w-full h-auto py-4 bg-[#304e5d] text-white hover:bg-[#263d48] whitespace-normal"
-        >
-          {t("filingQuiz.questions.taxIdType.ssn")}
-        </Button>
-        <Button
-          onClick={() => {
-            setAnswers(prev => ({ ...prev, taxIdType: "itin" }));
-            scheduleNext();
-          }}
-          className="w-full h-auto py-4 bg-[#304e5d] text-white hover:bg-[#263d48] whitespace-normal"
-        >
-          {t("filingQuiz.questions.taxIdType.itin")}
-        </Button>
-      </div>
-    </div>
-  );
-
-  // Question 5: Filing Year
+  // Question 4: Filing Year
   const renderFilingYear = () => (
     <div className="space-y-6">
       <div>
@@ -273,12 +244,12 @@ export function FileInPersonQuiz({
       <div className="space-y-3">
         <Button
           onClick={() => {
-            setAnswers(prev => ({ ...prev, filingYear: "2025_only" }));
+            setAnswers(prev => ({ ...prev, filingYear: "2026_only" }));
             scheduleNext();
           }}
           className="w-full h-auto py-4 bg-[#304e5d] text-white hover:bg-[#263d48]"
         >
-          {t("filingQuiz.questions.filingYear.only2025")}
+          {t("filingQuiz.questions.filingYear.only2026")}
         </Button>
         <Button
           onClick={() => {
@@ -293,7 +264,7 @@ export function FileInPersonQuiz({
     </div>
   );
 
-  // Question 6: Language Assistance
+  // Question 5: Language Assistance
   const renderLanguageAssistance = () => (
     <div className="space-y-6">
       <div>
@@ -329,7 +300,6 @@ export function FileInPersonQuiz({
     renderTaxComfort,
     renderLifeEvents,
     renderReceived1099,
-    renderTaxIdType,
     renderFilingYear,
     renderLanguageAssistance,
   ];
@@ -407,7 +377,7 @@ export function FileInPersonQuiz({
             </Button>
             <div className="text-center pt-2">
               <a
-                href={fileInPersonLink}
+                href={inPersonSiteLocatorLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#304e5d] underline hover:no-underline text-sm"
@@ -456,7 +426,7 @@ export function FileInPersonQuiz({
             </Button>
             <div className="text-center pt-2">
               <a
-                href={fileInPersonLink}
+                href={inPersonSiteLocatorLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#304e5d] underline hover:no-underline text-sm"
@@ -506,7 +476,7 @@ export function FileInPersonQuiz({
             </Button>
             <div className="text-center pt-2">
               <a
-                href={fileInPersonLink}
+                href={inPersonSiteLocatorLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#304e5d] underline hover:no-underline text-sm"

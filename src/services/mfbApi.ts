@@ -64,6 +64,11 @@ export interface ApiEligibilityResponse {
   }>;
 }
 
+/** Stand-in ages sent to the API for each group of children the calculator asks about. */
+export const CHILD_AGE_0_TO_5 = 4;
+export const CHILD_AGE_6_TO_16 = 10;
+export const CHILD_AGE_17_TO_18 = 17;
+
 /**
  * MyFriendBen API Client
  * Handles communication with the MFB backend for tax credit calculations
@@ -236,13 +241,19 @@ export class MfbApi {
     // Add children under 6
     const children0To5Count = parseInt(formData.children0To5) || 0;
     for (let i = 0; i < children0To5Count; i++) {
-      householdMembers.push(this.createPerson('child', 4, [], false));
+      householdMembers.push(this.createPerson('child', CHILD_AGE_0_TO_5, [], false));
     }
 
     // Add children 6-16
     const children6To16Count = parseInt(formData.children6To16) || 0;
     for (let i = 0; i < children6To16Count; i++) {
-      householdMembers.push(this.createPerson('child', 10, [], false));
+      householdMembers.push(this.createPerson('child', CHILD_AGE_6_TO_16, [], false));
+    }
+
+    // Add children 17-18
+    const children17To18Count = parseInt(formData.children17To18) || 0;
+    for (let i = 0; i < children17To18Count; i++) {
+      householdMembers.push(this.createPerson('child', CHILD_AGE_17_TO_18, [], false));
     }
 
     return {

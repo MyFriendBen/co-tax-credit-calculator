@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { QuestionLayout } from '@/components/ui/QuestionLayout';
 
 interface ChildrenQuestionProps {
-  type: '0-5' | '6-16';
+  type: '0-5' | '6-16' | '17-18';
   value: string;
   onChange: (value: string) => void;
   error?: string;
@@ -18,7 +18,12 @@ export const ChildrenQuestion = memo(function ChildrenQuestion({
 }: ChildrenQuestionProps) {
   const { t } = useTranslation();
 
-  const questionKey = type === '0-5' ? 'children0To5' : 'children6To16';
+  const questionKeys = {
+    '0-5': 'children0To5',
+    '6-16': 'children6To16',
+    '17-18': 'children17To18',
+  } as const;
+  const questionKey = questionKeys[type];
   const title = t(`questions.${questionKey}.title`);
   const description = t(`questions.${questionKey}.description`);
 

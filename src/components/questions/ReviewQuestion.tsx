@@ -40,6 +40,11 @@ export const ReviewQuestion = memo(function ReviewQuestion({ formData }: ReviewQ
           <span>{formData.children6To16}</span>
         </div>
 
+        <div className="flex justify-between items-start border-t border-gray-200 pt-4">
+          <span className="text-gray-600">{t('questions.review.children17To18')}</span>
+          <span>{formData.children17To18}</span>
+        </div>
+
         {formData.hasIncome && formData.incomes.length > 0 && (
           <div className="border-t border-gray-200 pt-4">
             <div className="flex justify-between items-start mb-2">

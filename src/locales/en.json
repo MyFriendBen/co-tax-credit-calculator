@@ -118,7 +118,7 @@
       "findBestFilingSubtitle": "Answer a few questions to find your filing option",
       "fileOnlineDIY": "File online - do it yourself",
       "fileInPerson": "File in-person",
-      "fileOnlineRemoteHelp": "FILE ONLINE WITH REMOTE HELP",
+      "fileOnlineRemoteHelp": "File online with remote help",
       "paidPreparers": "Paid preparers",
       "fileOnlineSupport": "File Online with Support for $25",
       "meetMFB": "MEET MYFRIENDBEN",
@@ -152,7 +152,7 @@
       },
       "coloradoCareWorker": {
         "eligible": "You qualify for the Colorado Care Worker Tax Credit!",
-        "ineligible": "You may not qualify for the Colorado Care Worker Tax Credit. This credit is for those who regularly care for children under 6."
+        "ineligible": "You may not qualify for the Colorado Care Worker Tax Credit. This credit is for people who regularly care for children age 5 or younger, or work for a long-term care employer as a home health aide or personal care aide."
       },
       "federalCTC": {
         "eligible": "You qualify for the Federal Child Tax Credit based on your household.",
